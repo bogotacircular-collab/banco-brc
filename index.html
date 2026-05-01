@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco de Experiencias — Bogotá Región Circular</title>
+<meta name="description" content="Consulta casos de éxito e iniciativas de economía circular en Bogotá Región. Filtra por categoría, sector y escala de implementación.">
+<meta property="og:title" content="Banco de Experiencias — Bogotá Región Circular">
+<meta property="og:description" content="Casos de éxito en economía circular: diseño circular, simbiosis industrial, valorización y más. Secretaría Distrital de Ambiente.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a3a2a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --v:#1a3a2a;--v2:#2d5a3d;--lima:#7dc242;--lima2:#a8d865;
+  --limabg:#eef5e8;--blanco:#fff;--gris:#f4f6f2;
+  --texto:#4a5a44;--borde:#d4e0cc;--dark:#1a2e1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--gris);color:var(--dark);line-height:1.6}
+
+/* ── DEMO BANNER ── */
+#demo-banner{display:none;background:#fff8e1;border-left:4px solid #f9a825;padding:12px 40px;font-size:13px;color:#5d4037}
+#demo-banner strong{color:#e65100}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--v) 0%,var(--v2) 60%,#3d7a50 100%);padding:56px 40px 48px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:300px;height:300px;border-radius:50%;background:rgba(125,194,66,.12)}
+.hero::after{content:'';position:absolute;bottom:-60px;left:30%;width:200px;height:200px;border-radius:50%;background:rgba(125,194,66,.07)}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-tag{display:inline-block;background:var(--lima);color:var(--v);font-family:'Syne',sans-serif;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:2px;margin-bottom:16px}
+.hero h1{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px}
+.hero h1 em{color:var(--lima);font-style:normal}
+.hero p{color:rgba(255,255,255,.8);font-size:16px;max-width:560px;line-height:1.7}
+.hero-pills{position:absolute;right:40px;bottom:32px;display:flex;gap:12px;align-items:center;z-index:1}
+.hero-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;letter-spacing:.06em}
+.hero-pill.acc{background:var(--lima);color:var(--v);border-color:var(--lima)}
+
+/* ── MAIN ── */
+.main{max-width:1200px;margin:0 auto;padding:40px 40px 80px}
+.intro{font-size:15px;color:var(--texto);margin-bottom:36px;max-width:680px;line-height:1.8}
+
+/* ── LOADING / ERROR ── */
+#brc-load{display:flex;align-items:center;justify-content:center;padding:64px 20px;gap:14px;color:var(--texto);font-size:14px}
+.spin{width:28px;height:28px;border:3px solid var(--borde);border-top-color:var(--lima);border-radius:50%;animation:sp .8s linear infinite;flex-shrink:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+#brc-err{display:none;background:#fff3f0;border-left:4px solid #c0392b;padding:16px 20px;border-radius:0 8px 8px 0;font-size:13px;color:#7d1a00;line-height:1.7;margin-bottom:24px}
+
+/* ── STATS ── */
+.stats-row{display:flex;gap:12px;margin-bottom:32px;flex-wrap:wrap}
+.stat-card{background:#fff;border:1px solid var(--borde);border-top:3px solid var(--lima);border-radius:8px;padding:14px 16px;flex:1;min-width:90px;text-align:center}
+.stat-n{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--v)}
+.stat-l{font-size:10px;color:var(--texto);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+
+/* ── SECCIÓN LABEL ── */
+.slabel{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--lima);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:9px 18px;border-radius:24px;border:1.5px solid var(--borde);background:#fff;color:var(--texto);cursor:pointer;transition:all .2s;white-space:nowrap}
+.tab:hover{border-color:var(--lima);color:var(--v)}
+.tab.on{background:var(--v);color:var(--lima);border-color:var(--v);font-weight:700}
+.tab-n{display:inline-block;background:var(--lima);color:var(--v);font-size:10px;font-weight:800;padding:1px 6px;border-radius:10px;margin-left:6px}
+
+/* ── FILTROS ── */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:28px;padding:14px 18px;background:#fff;border-radius:10px;border:1px solid var(--borde)}
+.fl{font-size:11px;font-weight:700;color:var(--texto);text-transform:uppercase;letter-spacing:.06em}
+.fc{font-size:12px;padding:5px 14px;border-radius:16px;border:1.5px solid var(--borde);background:var(--gris);color:var(--texto);cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif}
+.fc:hover{border-color:var(--lima);background:var(--limabg)}
+.fc.on{background:var(--lima);border-color:var(--lima);color:var(--v);font-weight:600}
+.fdiv{width:1px;height:20px;background:var(--borde);margin:0 4px}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+
+/* ── TARJETA ── */
+.card{background:#fff;border-radius:12px;border:1px solid var(--borde);overflow:hidden;transition:all .25s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(45,90,61,.14);border-color:var(--lima)}
+.card-img{height:136px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:46px}
+.card-chips{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.04em;text-transform:uppercase}
+.chip-c{background:var(--v);color:var(--lima)}
+.chip-s{background:#fff;color:var(--v);border:1px solid var(--lima)}
+.chip-p{background:rgba(232,184,75,.85);color:#5a3a00}
+.chip-l{background:rgba(255,255,255,.2);color:#fff}
+.chip-r{background:rgba(41,128,185,.85);color:#fff}
+.card-body{padding:18px;flex:1;display:flex;flex-direction:column}
+.card-tit{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--v);line-height:1.3;margin-bottom:4px}
+.card-org{font-size:11px;color:var(--v2);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.card-desc{font-size:13px;color:var(--texto);line-height:1.6;flex:1;margin-bottom:12px}
+.card-imp{background:var(--limabg);border-radius:6px;padding:9px 11px;margin-bottom:12px;font-size:12px;color:var(--v);line-height:1.5}
+.card-imp strong{font-weight:700;display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--v2);margin-bottom:2px}
+.card-meta{display:flex;gap:10px;font-size:11px;color:var(--texto);margin-bottom:12px;border-top:1px solid var(--borde);padding-top:10px;flex-wrap:wrap}
+.card-btn{display:block;text-align:center;padding:10px;background:var(--v);color:var(--lima);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;border:none;cursor:pointer;transition:background .2s;width:100%}
+.card-btn:hover{background:var(--v2)}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--texto);font-size:14px}
+.empty-i{font-size:32px;display:block;margin-bottom:10px}
+
+/* ── MODAL ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(10,30,15,.75);z-index:9999;align-items:center;justify-content:center;padding:24px}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:720px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-hdr{background:linear-gradient(135deg,var(--v),var(--v2));padding:26px 30px 22px;border-radius:14px 14px 0 0}
+.modal-x{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.15);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.modal-x:hover{background:rgba(255,255,255,.3)}
+.modal-chips{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.modal-hdr h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;line-height:1.2;margin:0 0 4px}
+.modal-org{font-size:12px;color:rgba(255,255,255,.7)}
+.modal-body{padding:26px 30px}
+.msec{margin-bottom:22px}
+.msec h3{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--v);margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid var(--lima)}
+.msec p,.msec ul{font-size:14px;color:var(--texto);line-height:1.7}
+.msec ul{padding-left:18px}
+.msec ul li{margin-bottom:5px}
+.mmet{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+@media(max-width:520px){.mmet{grid-template-columns:1fr 1fr}}
+.mbox{background:var(--limabg);border-radius:8px;padding:14px;text-align:center;border-top:3px solid var(--lima)}
+.mval{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--v)}
+.mkey{font-size:11px;color:var(--texto);margin-top:2px;line-height:1.3}
+
+/* ── FOOTER ── */
+footer{background:var(--v);color:rgba(255,255,255,.6);padding:28px 40px;font-size:12px;text-align:center;margin-top:60px}
+footer strong{color:#fff}
+footer a{color:var(--lima);text-decoration:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .hero{padding:36px 20px 32px}
+  .hero h1{font-size:28px}
+  .hero-pills{display:none}
+  .main{padding:28px 20px 60px}
+  nav{padding:0 16px}
+  footer{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- BANNER MODO DEMO -->
+<div id="demo-banner">
+  <strong>Vista previa local</strong> — mostrando datos de ejemplo. Cuando publiques en GitHub Pages, cargará automáticamente desde Google Sheets.
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Laboratorio de Proyectos</div>
+    <h1>Banco de<br><em>Experiencias</em></h1>
+    <p>Consulta casos de éxito e iniciativas de economía circular en Bogotá Región. Filtra por categoría, sector o tipo de actor.</p>
+  </div>
+  <div class="hero-pills">
+    <span class="hero-pill">b BOGOTÁ REGIÓN CIRCULAR</span>
+    <span class="hero-pill acc">HÜB DIGITAL</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <p class="intro">Explora iniciativas que han transformado desafíos circulares en soluciones replicables. Cada experiencia documenta el problema abordado, la solución implementada, resultados medibles y lecciones aprendidas para el territorio.</p>
+
+  <!-- Error -->
+  <div id="brc-err"></div>
+
+  <!-- Loading -->
+  <div id="brc-load"><div class="spin"></div><span>Cargando experiencias...</span></div>
+
+  <!-- Contenido dinámico -->
+  <div id="brc-con" style="display:none">
+    <div id="brc-stats"></div>
+    <div class="slabel">Filtrar por tipo de experiencia</div>
+    <div id="brc-tabs" class="tabs"></div>
+    <div id="brc-fil" class="filters"></div>
+    <div id="brc-grid" class="grid"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Secretaría Distrital de Ambiente · Bogotá Región Circular · HÜB Digital</strong><br>
+  Avenida Caracas No. 54-38 · Línea de atención +57 (601) 3778899 · Bogotá, Colombia<br><br>
+  <span style="font-size:10px;opacity:.5">Banco de Experiencias v1.0 · 2025 · Datos actualizados desde <a href="#">Google Sheets</a></span>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="brc-ov">
+  <div class="modal">
+    <button class="modal-x" id="brc-mx">✕</button>
+    <div id="brc-mi"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ━━ CONFIGURACIÓN ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+var CFG = {
+  src    : 'gsheets',
+  csvUrl : 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRByaeCHItyKQ7CgaHQZA7LKmIlTKQPNxGPaSXqx4yByj0UZ4H_K1PxtkqrV9rZ1WtTfOaMke3KSItO/pub?gid=1020915469&single=true&output=csv',
+  // Fase 2 NocoDB:
+  // src    : 'nocodb',
+  // apiUrl : 'https://TU-SERVIDOR/api/v1/db/data/noco/PROJECT/experiencias',
+  // apiTok : 'TU_TOKEN',
+};
+
+/* ━━ DATOS DE EJEMPLO — respaldo para validación local ━━━━ */
+var DEMO = [
+  {id:'1',titulo:'Compostaje Urbano Colectivo — Red de Puntos Verdes',organizacion:'UAESP · Jardín Botánico',categoria_slug:'valorizacion',categoria_label:'Valorización y cierre',sector_slug:'agro',sector_label:'Agroalimentos',escala:'regional',ubicacion:'Bogotá D.C.',anio:'2022',emoji:'🌿',color_gradiente:'135deg,#2d5a3d,#4a8a5a',descripcion_corta:'Recolección diferenciada de residuos orgánicos en 12 localidades para producción de compost distribuido a agricultura urbana y periurbana.',impacto_clave:'4.200 ton/año valorizadas · 85 huertas urbanas beneficiadas',resumen_ejecutivo:'La Red de Puntos Verdes opera 340 puntos de acopio comunitario articulados con rutas de transporte especializado hacia plantas de compostaje periurbanas. El compost producido se redistribuye a 85 huertas urbanas.',problema:'Bogotá genera aproximadamente 2,2 millones de toneladas de residuos sólidos por año, de las cuales el 58% son residuos orgánicos aprovechables. Menos del 8% se valoriza actualmente.',solucion_circular:'La red combina infraestructura descentralizada con rutas de recolección nocturna y compostaje in-situ y centralizado.',metrica1_valor:'4.200',metrica1_etiqueta:'Ton/año valorizadas',metrica2_valor:'85',metrica2_etiqueta:'Huertas beneficiadas',metrica3_valor:'-62%',metrica3_etiqueta:'Emisiones CH₄ evitadas',lecciones:'["La participación comunitaria activa reduce el índice de contaminación cruzada al 4%.","Los convenios con supermercados son el mayor multiplicador de volumen."]',activa:'TRUE'},
+  {id:'2',titulo:'Re-Hilo — Plataforma de Reparación y Upcycling Textil',organizacion:'Clúster Textil CCB · Empresa privada',categoria_slug:'extension',categoria_label:'Extensión de vida útil',sector_slug:'textil',sector_label:'Textil',escala:'local',ubicacion:'Bogotá D.C.',anio:'2023',emoji:'🧵',color_gradiente:'135deg,#4a3a6a,#6a5a8a',descripcion_corta:'Red de talleres de reparación y upcycling articulada con marcas locales para extender la vida útil del vestuario en Bogotá.',impacto_clave:'22.000 prendas intervenidas · -18% en residuos textiles posconsumidor',resumen_ejecutivo:'Re-Hilo es una red de 34 talleres de reparación y upcycling textil distribuidos en Bogotá, articulada con 12 marcas locales y 3 cadenas de retail.',problema:'Bogotá-Región concentra el 45% de la industria textil colombiana, pero menos del 5% de los textiles posconsumidor se reintegran al ciclo productivo.',solucion_circular:'Plataforma digital de agendamiento que conecta consumidores con talleres certificados. Las prendas no recuperables se canalizan a transformadores de fibra reciclada.',metrica1_valor:'22.000',metrica1_etiqueta:'Prendas intervenidas',metrica2_valor:'-18%',metrica2_etiqueta:'Residuos textiles en socios',metrica3_valor:'340',metrica3_etiqueta:'Empleos en talleres aliados',lecciones:'["El modelo funciona cuando hay marca detrás que garantiza calidad.","La formalización de talleres artesanales es el mayor cuello de botella."]',activa:'TRUE'},
+  {id:'3',titulo:'Bolsa Regional de Residuos de Construcción y Demolición',organizacion:'SDA · CAR Cundinamarca',categoria_slug:'simbiosis',categoria_label:'Simbiosis y flujos',sector_slug:'construccion',sector_label:'Construcción',escala:'regional',ubicacion:'Bogotá-Región',anio:'2023',emoji:'🏗️',color_gradiente:'135deg,#5a3a1a,#8a6a3a',descripcion_corta:'Plataforma de articulación entre generadores y receptores de RCD que facilita el intercambio y valorización de materiales entre obras.',impacto_clave:'340.000 ton redirigidas · 47 empresas participantes',resumen_ejecutivo:'Plataforma digital de emparejamiento entre generadores y receptores de RCD en la región, reduciendo costos de transporte y evitando depósito ilegal.',problema:'Bogotá genera 15 millones de toneladas de RCD al año. Solo el 20% se reincorpora al ciclo productivo.',solucion_circular:'Plataforma web de registro y emparejamiento con geolocalización para minimizar distancias de transporte.',metrica1_valor:'340K',metrica1_etiqueta:'Ton RCD valorizadas',metrica2_valor:'47',metrica2_etiqueta:'Empresas participantes',metrica3_valor:'$12B',metrica3_etiqueta:'Ahorro logístico',lecciones:'[]',activa:'TRUE'},
+  {id:'4',titulo:'AgroCircular — Plataforma de excedentes alimentarios B2B',organizacion:'Secretaría de Desarrollo Económico',categoria_slug:'modelos',categoria_label:'Modelo de negocio circular',sector_slug:'agro',sector_label:'Agroalimentos',escala:'piloto',ubicacion:'Bogotá D.C.',anio:'2024',emoji:'🍃',color_gradiente:'135deg,#1a4a3a,#3a7a5a',descripcion_corta:'Marketplace de excedentes y subproductos agroalimentarios que conecta centrales de abastos, supermercados y transformadores.',impacto_clave:'920 ton/año rescatadas · 38 actores conectados',resumen_ejecutivo:'Marketplace digital de excedentes que conecta centrales de abastos, supermercados, restaurantes y transformadores para evitar el desperdicio alimentario en la cadena B2B.',problema:'Las pérdidas en la cadena de distribución de alimentos de Bogotá superan el 30% del volumen total.',solucion_circular:'Plataforma B2B de matching en tiempo real con precios dinámicos que incentivan la transacción antes del vencimiento.',metrica1_valor:'920',metrica1_etiqueta:'Ton/año rescatadas',metrica2_valor:'38',metrica2_etiqueta:'Actores conectados',metrica3_valor:'$4.2B',metrica3_etiqueta:'Valor económico rescatado',lecciones:'[]',activa:'TRUE'},
+  {id:'5',titulo:'Pasaporte de Materiales para Vivienda de Interés Social',organizacion:'Secretaría del Hábitat · CAMACOL',categoria_slug:'diseno',categoria_label:'Diseño circular',sector_slug:'construccion',sector_label:'Construcción',escala:'piloto',ubicacion:'Bogotá D.C.',anio:'2024',emoji:'🔩',color_gradiente:'135deg,#2a4a5a,#3a7a8a',descripcion_corta:'Sistema de trazabilidad de materiales de construcción en proyectos VIS que facilita su recuperación al final de la vida útil.',impacto_clave:'3 proyectos piloto · 1.200 unidades con pasaporte activo',resumen_ejecutivo:'Sistema piloto de trazabilidad con código QR para cada componente constructivo, facilitando su reincorporación al ciclo productivo.',problema:'La ausencia de información sobre composición de materiales impide planificar su recuperación al final del ciclo de vida.',solucion_circular:'Etiquetado digital con QR integrado al expediente urbano del proyecto.',metrica1_valor:'3',metrica1_etiqueta:'Proyectos piloto activos',metrica2_valor:'1.200',metrica2_etiqueta:'Unidades con pasaporte',metrica3_valor:'+85%',metrica3_etiqueta:'Recuperabilidad estimada',lecciones:'[]',activa:'TRUE'},
+  {id:'6',titulo:'CONPES 35 de 2023 — Política Distrital de Economía Circular',organizacion:'Alcaldía Mayor de Bogotá · SDA',categoria_slug:'gobernanza',categoria_label:'Gobernanza y política',sector_slug:'residuos',sector_label:'Transversal',escala:'regional',ubicacion:'Bogotá D.C.',anio:'2023',emoji:'⚖️',color_gradiente:'135deg,#3a1a5a,#5a3a8a',descripcion_corta:'Primera política pública subnacional de economía circular en Colombia, con metas estratégicas para la transición hacia 2030.',impacto_clave:'1ª política subnacional EC en A. Latina · 8 entidades articuladas',resumen_ejecutivo:'Primera política pública subnacional de economía circular en Colombia, que define el marco institucional y metas estratégicas para 2030 y 2040.',problema:'La ausencia de un marco normativo claro generaba fragmentación de iniciativas y duplicación de esfuerzos entre entidades distritales.',solucion_circular:'Política distrital articulada entre 8 secretarías con 12 metas estratégicas para 2030 y mecanismos de seguimiento.',metrica1_valor:'1ª',metrica1_etiqueta:'Política subnacional EC en A. Latina',metrica2_valor:'8',metrica2_etiqueta:'Entidades articuladas',metrica3_valor:'12',metrica3_etiqueta:'Metas trazadas a 2030',lecciones:'["La articulación interinstitucional requiere un secretario técnico dedicado.","Las metas deben ser verificables con datos ya disponibles en entidades."]',activa:'TRUE'},
+];
+
+/* ━━ CATÁLOGOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+var CATS={valorizacion:'Valorización y cierre',extension:'Extensión de vida útil',simbiosis:'Simbiosis y flujos',diseno:'Diseño circular',modelos:'Modelo de negocio circular',gobernanza:'Gobernanza y política'};
+var ESL={piloto:'Piloto',local:'Local',regional:'Regional'};
+var ESE={piloto:'🟠',local:'🟡',regional:'🔵'};
+var ESC={piloto:'chip-p',local:'chip-l',regional:'chip-r'};
+
+/* ━━ CSV PARSER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function parseCSV(text){
+  var rows=[],i=0,len=text.length;
+  function field(){
+    if(text[i]==='"'){i++;var v='';while(i<len){if(text[i]==='"'){i++;if(text[i]==='"'){v+='"';i++;}else break;}else v+=text[i++];}return v;}
+    var v='';while(i<len&&text[i]!==','&&text[i]!=='\n'&&text[i]!=='\r')v+=text[i++];return v;
+  }
+  function line(){var fs=[];while(i<len&&text[i]!=='\n'&&text[i]!=='\r'){fs.push(field());if(i<len&&text[i]===',')i++;}if(i<len&&text[i]==='\r')i++;if(i<len&&text[i]==='\n')i++;return fs;}
+  var hdr=line();
+  while(i<len){var ln=line();if(!ln.length||(ln.length===1&&!ln[0]))continue;var obj={};hdr.forEach(function(h,x){obj[h.trim()]=ln[x]!==undefined?ln[x]:'';});rows.push(obj);}
+  return rows;
+}
+
+/* ━━ NORMALIZAR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function norm(row){
+  var lec=[];try{lec=JSON.parse(row.lecciones||'[]');}catch(e){}
+  return {
+    id:row.id||'',tit:row.titulo||'',org:row.organizacion||'',
+    cSlug:row.categoria_slug||'',cLbl:row.categoria_label||CATS[row.categoria_slug]||'',
+    sSlug:row.sector_slug||'',sLbl:row.sector_label||'',
+    esc:(row.escala||'').toLowerCase(),ubic:row.ubicacion||'',anio:row.anio||'',
+    emo:row.emoji||'🌿',grad:row.color_gradiente||'135deg,#2d5a3d,#4a8a5a',
+    desc:row.descripcion_corta||'',imp:row.impacto_clave||'',
+    res:row.resumen_ejecutivo||'',prob:row.problema||'',sol:row.solucion_circular||'',
+    mets:[
+      row.metrica1_valor?{v:row.metrica1_valor,k:row.metrica1_etiqueta}:null,
+      row.metrica2_valor?{v:row.metrica2_valor,k:row.metrica2_etiqueta}:null,
+      row.metrica3_valor?{v:row.metrica3_valor,k:row.metrica3_etiqueta}:null,
+    ].filter(Boolean),
+    lec:lec,rec:row.recursos_links||'',
+    activa:(row.activa||'TRUE').toUpperCase()!=='FALSE',
+  };
+}
+
+/* ━━ CARGA DE DATOS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function loadData(){
+  if(CFG.src==='nocodb'){
+    return fetch(CFG.apiUrl+'?limit=500',{headers:{'xc-auth':CFG.apiTok,'xc-token':CFG.apiTok}})
+      .then(function(r){if(!r.ok)throw new Error('NocoDB HTTP '+r.status);return r.json();})
+      .then(function(j){return(j.list||j.records||j).map(norm).filter(function(e){return e.activa;});});
+  }
+  return fetch(CFG.csvUrl)
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
+    .then(function(txt){
+      var rows=parseCSV(txt).map(norm).filter(function(e){return e.activa;});
+      if(!rows.length)throw new Error('CSV sin filas activas');
+      return rows;
+    });
+}
+
+/* ━━ ESTADO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+var S={data:[],cat:'all',sec:'all',esc:'all'};
+
+/* ━━ DOM HELPERS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function $(id){return document.getElementById(id);}
+function qa(sel){return[].slice.call(document.querySelectorAll(sel));}
+function on(sel,ev,fn){qa(sel).forEach(function(el){el.addEventListener(ev,function(){fn(el);});});}
+function uniq(arr){var s={};return arr.filter(function(v){return s[v]?false:(s[v]=true);});}
+
+/* ━━ RENDER STATS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function rStats(d){
+  function sc(n,l){return '<div class="stat-card"><div class="stat-n">'+n+'</div><div class="stat-l">'+l+'</div></div>';}
+  $('brc-stats').innerHTML='<div class="stats-row">'+
+    sc(d.length,'Experiencias')+
+    sc(uniq(d.map(function(e){return e.cSlug;})).length,'Categorías')+
+    sc(uniq(d.map(function(e){return e.sSlug;})).length,'Sectores')+
+    sc(uniq(d.map(function(e){return e.org;})).length,'Organizaciones')+
+    sc(uniq(d.map(function(e){return e.ubic;})).length,'Territorios')+
+  '</div>';
+}
+
+/* ━━ RENDER TABS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function rTabs(d){
+  var cnt={};d.forEach(function(e){cnt[e.cSlug]=(cnt[e.cSlug]||0)+1;});
+  var tabs=[{s:'all',l:'Todas',n:d.length}];
+  Object.keys(CATS).forEach(function(k){if(cnt[k])tabs.push({s:k,l:CATS[k],n:cnt[k]});});
+  $('brc-tabs').innerHTML=tabs.map(function(t){
+    return '<button class="tab'+(S.cat===t.s?' on':'')+'" data-c="'+t.s+'">'+t.l+' <span class="tab-n">'+t.n+'</span></button>';
+  }).join('');
+  on('.tab','click',function(b){S.cat=b.dataset.c;qa('.tab').forEach(function(x){x.classList.remove('on');});b.classList.add('on');rGrid();});
+}
+
+/* ━━ RENDER FILTROS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function rFil(d){
+  var seen={};var sects=[];
+  d.forEach(function(e){if(!seen[e.sSlug]){seen[e.sSlug]=true;sects.push({s:e.sSlug,l:e.sLbl});}});
+  sects.sort(function(a,b){return a.l.localeCompare(b.l);});
+  var escs=['piloto','local','regional'].filter(function(e){return d.some(function(x){return x.esc===e;});});
+  function fc(f,v,l,a){return '<button class="fc'+(a?' on':'')+'" data-f="'+f+'" data-v="'+v+'">'+l+'</button>';}
+  $('brc-fil').innerHTML=
+    '<span class="fl">Sector:</span>'+fc('sec','all','Todos',S.sec==='all')+
+    sects.map(function(s){return fc('sec',s.s,s.l,S.sec===s.s);}).join('')+
+    '<div class="fdiv"></div><span class="fl">Escala:</span>'+fc('esc','all','Todas',S.esc==='all')+
+    escs.map(function(e){return fc('esc',e,ESL[e]||e,S.esc===e);}).join('');
+  on('.fc','click',function(c){
+    var t=c.dataset.f;
+    qa('.fc[data-f="'+t+'"]').forEach(function(x){x.classList.remove('on');});
+    c.classList.add('on');
+    if(t==='sec')S.sec=c.dataset.v;if(t==='esc')S.esc=c.dataset.v;rGrid();
+  });
+}
+
+/* ━━ RENDER GRID ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function rGrid(){
+  var f=S.data.filter(function(e){
+    return(S.cat==='all'||e.cSlug===S.cat)&&(S.sec==='all'||e.sSlug===S.sec)&&(S.esc==='all'||e.esc===S.esc);
+  });
+  if(!f.length){$('brc-grid').innerHTML='<div class="empty"><span class="empty-i">🔍</span>No hay experiencias con estos filtros.</div>';return;}
+  $('brc-grid').innerHTML=f.map(function(e){
+    return '<div class="card" data-id="'+e.id+'">'+
+      '<div class="card-img" style="background:linear-gradient('+e.grad+')">'+
+        '<span>'+e.emo+'</span>'+
+        '<div class="card-chips"><span class="chip chip-c">'+e.cLbl+'</span><span class="chip chip-s">'+e.sLbl+'</span></div>'+
+      '</div>'+
+      '<div class="card-body">'+
+        '<div class="card-tit">'+e.tit+'</div>'+
+        '<div class="card-org">'+e.org+'</div>'+
+        '<div class="card-desc">'+e.desc+'</div>'+
+        (e.imp?'<div class="card-imp"><strong>🎯 Impacto clave</strong>'+e.imp+'</div>':'')+
+        '<div class="card-meta"><span>📍 '+e.ubic+'</span><span>📅 '+e.anio+'</span><span>'+(ESE[e.esc]||'')+' '+(ESL[e.esc]||e.esc)+'</span></div>'+
+        '<button class="card-btn">Ver experiencia completa →</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  on('.card','click',function(c){openM(c.dataset.id);});
+}
+
+/* ━━ MODAL ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function ms(h,c){return '<div class="msec"><h3>'+h+'</h3>'+c+'</div>';}
+function openM(id){
+  var e=S.data.filter(function(x){return String(x.id)===String(id);})[0];
+  if(!e)return;
+  var mets=e.mets.length?'<div class="mmet">'+e.mets.map(function(m){return '<div class="mbox"><div class="mval">'+m.v+'</div><div class="mkey">'+m.k+'</div></div>';}).join('')+'</div>':''
+  $('brc-mi').innerHTML=
+    '<div class="modal-hdr"><div class="modal-chips">'+
+      '<span class="chip chip-c">'+e.cLbl+'</span>'+
+      '<span class="chip chip-s">'+e.sLbl+'</span>'+
+      '<span class="chip '+(ESC[e.esc]||'chip-l')+'">'+( ESL[e.esc]||e.esc)+'</span>'+
+    '</div><h2>'+e.tit+'</h2><div class="modal-org">'+e.org+'</div></div>'+
+    '<div class="modal-body">'+
+      (e.res?ms('Resumen ejecutivo','<p>'+e.res+'</p>'):'')+
+      (e.prob?ms('Problema que resuelve','<p>'+e.prob+'</p>'):'')+
+      (e.sol?ms('Solución circular implementada','<p>'+e.sol+'</p>'):'')+
+      (e.mets.length?ms('Resultados e impacto',mets):'')+
+      (e.lec.length?ms('Lecciones aprendidas','<ul>'+e.lec.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul>'):'')+
+      (e.rec?ms('Recursos y contacto','<p>'+e.rec+'</p>'):'')+
+    '</div>';
+  $('brc-ov').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeM(){$('brc-ov').classList.remove('on');document.body.style.overflow='';}
+
+/* ━━ ARRANCAR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+$('brc-mx').addEventListener('click',closeM);
+$('brc-ov').addEventListener('click',function(ev){if(ev.target===$('brc-ov'))closeM();});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeM();});
+
+function mostrar(data){
+  S.data=data;
+  $('brc-load').style.display='none';
+  $('brc-con').style.display='block';
+  rStats(data);rTabs(data);rFil(data);rGrid();
+}
+
+loadData()
+  .then(mostrar)
+  .catch(function(err){
+    console.warn('[BRC] fetch falló ('+err.message+'), usando datos de ejemplo');
+    $('demo-banner').style.display='block';
+    $('brc-load').style.display='none';
+    mostrar(DEMO.map(norm));
+  });
+
+}());
+</script>
+</body>
+</html>
